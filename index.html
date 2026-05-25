@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizDash — One platform. Every business.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050816;
+      --panel: rgba(18, 24, 46, 0.72);
+      --border: rgba(255,255,255,0.08);
+      --text: #ffffff;
+      --muted: #97a0c3;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59,130,246,0.18);
+      --card: rgba(20, 28, 52, 0.78);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(59,130,246,0.10), transparent 22%),
+        linear-gradient(180deg, #060816 0%, #091127 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(20px);
+      background: rgba(7, 10, 24, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #3b82f6, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(59,130,246,0.4);
+    }
+
+    .logo-bars {
+      display: flex;
+      gap: 3px;
+      align-items: flex-end;
+    }
+
+    .logo-bars span {
+      width: 5px;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .logo-bars span:nth-child(1){height: 12px;}
+    .logo-bars span:nth-child(2){height: 18px;}
+    .logo-bars span:nth-child(3){height: 24px;}
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f8cff);
+      color: white;
+      box-shadow: 0 14px 40px rgba(59,130,246,0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      max-width: 1400px;
+      margin: auto;
+      min-height: calc(100vh - 80px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: 80px 24px;
+      position: relative;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: #8eb6ff;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 78px;
+      line-height: 0.95;
+      margin-bottom: 28px;
+      letter-spacing: -4px;
+    }
+
+    .hero-sub {
+      font-size: 22px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 620px;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      min-width: 180px;
+    }
+
+    .stat-card h3 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .dashboard-window {
+      width: 100%;
+      max-width: 760px;
+      border-radius: 32px;
+      background: rgba(14, 18, 36, 0.74);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(28px);
+      overflow: hidden;
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.45),
+        0 0 120px rgba(59,130,246,0.08);
+    }
+
+    .window-top {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.24);
+    }
+
+    .window-content {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 520px;
+    }
+
+    .sidebar {
+      padding: 24px;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      color: #aab3d4;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-item.active {
+      background: rgba(59,130,246,0.18);
+      color: white;
+      border: 1px solid rgba(59,130,246,0.25);
+    }
+
+    .dashboard-main {
+      padding: 26px;
+    }
+
+    .dashboard-main h2 {
+      margin-bottom: 24px;
+      font-size: 34px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mini-card h3 {
+      margin-top: 10px;
+      font-size: 32px;
+    }
+
+    .chart {
+      margin-top: 16px;
+      height: 220px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(59,130,246,0.12), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.12), transparent);
+      filter: blur(24px);
+    }
+
+    .business-section {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 24px 120px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 56px;
+      margin-bottom: 18px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .business-card {
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .business-card::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(59,130,246,0.12);
+      top: -140px;
+      right: -140px;
+      filter: blur(30px);
+    }
+
+    .business-card h3 {
+      font-size: 36px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .business-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+
+    @media(max-width: 1100px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 56px;
+      }
+
+      .business-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-box">
+          <div class="logo-bars">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        BizDash
+      </div>
+
+      <div class="nav-links">
+        <span>Features</span>
+        <span>Businesses</span>
+        <span>Pricing</span>
+        <span>Download</span>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary">View Demo</button>
+        <button class="btn btn-primary">Download App</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">
+        Desktop-first business operating platform
+      </div>
+
+      <h1>One platform.<br>Every business.</h1>
+
+      <p class="hero-sub">
+        Billing, operations, customers and revenue — unified into one modern desktop workspace for restaurants, salons and service businesses.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary">Download for Windows</button>
+        <button class="btn btn-secondary">Watch Demo</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>25K+</h3>
+          <p>Transactions processed</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>99.9%</h3>
+          <p>Desktop reliability</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>2-in-1</h3>
+          <p>Restaurant + salon workflows</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="dashboard-window">
+        <div class="window-top">
+          <div class="window-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div style="color:#8ea1d8;font-weight:600;">BizDash Desktop</div>
+        </div>
+
+        <div class="window-content">
+          <div class="sidebar">
+            <div class="sidebar-item active">Dashboard</div>
+            <div class="sidebar-item">Billing</div>
+            <div class="sidebar-item">Customers</div>
+            <div class="sidebar-item">Analytics</div>
+            <div class="sidebar-item">Settings</div>
+          </div>
+
+          <div class="dashboard-main">
+            <h2>Today Overview</h2>
+
+            <div class="cards">
+              <div class="mini-card">
+                <span>Revenue</span>
+                <h3>₹82K</h3>
+              </div>
+
+              <div class="mini-card">
+                <span>Orders</span>
+                <h3>128</h3>
+              </div>
+
+              <div class="mini-card">
+                <span>Customers</span>
+                <h3>46</h3>
+              </div>
+            </div>
+
+            <div class="chart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="business-section">
+    <div class="section-title">
+      <h2>Built for modern service businesses</h2>
+      <p>One unified operational workspace across industries.</p>
+    </div>
+
+    <div class="business-grid">
+      <div class="business-card">
+        <h3>Restaurants & Cafés</h3>
+        <p>
+          Manage tables, kitchen workflows, billing, waiters, revenue and menu operations from one premium desktop workspace.
+        </p>
+      </div>
+
+      <div class="business-card">
+        <h3>Salons & Studios</h3>
+        <p>
+          Handle appointments, customer profiles, services, billing and staff workflows with a clean workstation-focused interface.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 BizDash. All rights reserved.
+  </footer>
+</body>
+</html>
